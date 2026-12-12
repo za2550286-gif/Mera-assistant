@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Mera Assistant</string>
+    <string name="nav_assistant">اسسٹنٹ</string>
+    <string name="nav_coding">کوڈنگ</string>
+    <string name="nav_controls">کنٹرولز</string>
+    <string name="nav_prompt">پرامپٹ</string>
+    <string name="assistant_subtitle">موبائل پرسنل اسسٹنٹ • AI</string>
+    <string name="clear_chat">چیٹ صاف کریں</string>
+    <string name="input_placeholder">پیغام لکھیں، وائس کمانڈ دیں، یا کوڈ پوچھیں…</string>
+    <string name="send_message_desc">بھیجیں</string>
+    <string name="voice_input_desc">آواز سے کمانڈ دیں</string>
+    <string name="flashlight_title">فلیش لائٹ (Flashlight)</string>
+    <string name="flashlight_on">فلیش لائٹ آن ہے</string>
+    <string name="flashlight_off">فلیش لائٹ بند ہے</string>
+    <string name="flashlight_unavailable">اس ڈیوائس پر فلیش ہارڈویئر دستیاب نہیں</string>
+    <string name="hardware_connectivity_title">ہارڈویئر اور کنیکٹیویٹی</string>
+    <string name="apps_section_title">ایپس کھولیں یا بند کریں</string>
+    <string name="phone_call_section_title">فون کال اور ڈائلر</string>
+    <string name="messaging_section_title">ایس ایم ایس اور واٹس ایپ پیغام</string>
+    <string name="coding_studio_title">پروفیشنل کوڈنگ اسٹوڈیو</string>
+    <string name="prompt_studio_title">سسٹم پرامپٹ اسٹوڈیو</string>
+    <string name="prompt_saved_notice">سسٹم پرامپٹ محفوظ ہو گیا</string>
+    <string name="default_system_prompt">تم میرے موبائل کے پرسنل اسسٹنٹ ہو۔ تمہارا کام درج ذیل ہدایات پر عمل کرنا ہے:\nہارڈویئر اور ایپس: فلیش لائٹ کو کنٹرول کرو، وائی فائی/بلوٹوتھ سیٹنگز کھولو، فون کال ملاؤ، اور ایپس کو کھولو یا بند کرو (بشمول واٹس ایپ اور یوٹیوب)۔\nمیسجنگ: ایس ایم ایس اور واٹس ایپ پر پیغامات ٹائپ کرو اور بھیجو۔\nکوڈنگ: پروگرامنگ اور کوڈنگ میں میری معاونت کرو۔</string>
+</resources>

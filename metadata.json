@@ -1,0 +1,6 @@
+{
+  "name": "Mera Assistant",
+  "description": "Bilingual Urdu & English mobile personal assistant for flashlight control, app launching, SMS/WhatsApp messaging, and coding support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
