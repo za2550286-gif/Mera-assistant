@@ -1,19 +1,12 @@
-name: Build Android Debug APK
+name: Assemble Debug APK
 
 on:
-  push:
-    branches:
-      - main
-      - master
-  pull_request:
-    branches:
-      - main
-      - master
   workflow_dispatch:
+  push:
+    branches: [ "main" ]
 
 jobs:
-  build-apk:
-    name: Assemble Debug APK
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -32,31 +25,35 @@ jobs:
             if [ -f debug.keystore.base64 ]; then
               base64 -d debug.keystore.base64 > debug.keystore
             else
-              keytool -genkeypair -v \
-                -keystore debug.keystore \
-                -storepass android \
-                -alias androiddebugkey \
-                -keypass android \
-                -keyalg RSA \
-                -keysize 2048 \
-                -validity 10000 \
+              keytool -genkeypair -v -keystore debug.keystore \
+                -alias androiddebugkey -keyalg RSA -keysize 2048 \
+                -validity 10000 -storepass android -keypass android \
                 -dname "CN=Android Debug,O=Android,C=US"
             fi
           fi
+
           if [ ! -f .env ]; then
             touch .env
           fi
-          chmod +x gradlew
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+          if [ -f "gradlew" ]; then
+            chmod +x gradlew
+          elif [ -f "android/gradlew" ]; then
+            chmod +x android/gradlew
+          fi
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          if [ -f "gradlew" ]; then
+            ./gradlew assembleDebug
+          elif [ -f "android/gradlew" ]; then
+            cd android && ./gradlew assembleDebug
+          else
+            gradle assembleDebug
+          fi
 
-      - name: Upload APK Artifact
+      - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: mera-assistant-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 14
+          name: app-debug-apk
+          path: "**/*.apk"
